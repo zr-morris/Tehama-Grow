@@ -55,7 +55,7 @@ bunx wrangler login   # opens a browser to sign in to your Cloudflare account
 bun run deploy        # builds, then uploads dist/ (settings in wrangler.jsonc)
 ```
 
-The live site at [tehamagrow.com](https://tehamagrow.com) runs exactly this way. Wrangler prints the site address (`https://tehama-grow.<your-subdomain>.workers.dev`). To use your own domain, add it under **Workers & Pages → tehama-grow → Settings → Domains & Routes** in the Cloudflare dashboard.
+The live site at [tehamagrow.com](https://tehamagrow.com) runs exactly this way. `wrangler.jsonc` turns the free `workers.dev` address and per-version preview links off (`"workers_dev": false`, `"preview_urls": false`), because the live site uses its own domain. If you deploy your own copy without a domain, delete those two lines (or set them to `true`) and Wrangler prints the site address (`https://tehama-grow.<your-subdomain>.workers.dev`). To use your own domain, add it under **Workers & Pages → tehama-grow → Settings → Domains & Routes** in the Cloudflare dashboard.
 
 **Option B: automatic deploys from GitHub**
 
