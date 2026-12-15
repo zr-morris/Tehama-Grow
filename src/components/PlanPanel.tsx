@@ -160,7 +160,10 @@ export function PlanPanel({ zone, selected, onChange }: { zone: Zone; selected: 
                   className={`tab shrink-0 ${group === g ? 'tab-on' : ''}`}
                 >
                   {g === 'all' ? 'Everything' : g}
-                  {n > 0 && <span className="tnum rounded-full bg-lime/20 px-1.5 text-[0.65rem] text-lime">{n}</span>}
+                  {n > 0 && (
+                    // On the lime selected tab, a lime badge would vanish: flip it to a dark pill.
+                    <span className={`tnum rounded-full px-1.5 text-[0.65rem] ${group === g ? 'bg-[#0b0f05] font-semibold text-lime' : 'bg-lime/20 text-lime'}`}>{n}</span>
+                  )}
                 </button>
               );
             })}
