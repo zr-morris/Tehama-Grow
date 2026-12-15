@@ -1,5 +1,7 @@
 # Tehama Grow
 
+**Live site: [tehamagrow.com](https://tehamagrow.com)**
+
 A free garden and orchard planner for **Tehama County, California**. Drop a pin (or search a town, ZIP code or address) and get:
 
 - **Your growing zone**: one of six zones drawn from a 90 m terrain model, the Sacramento River and the county line. Each zone has its own frost dates, winter chill, summer heat and soil-warming dates.
@@ -27,6 +29,7 @@ src/
   components/  map, search, zone, now, plan, calendar, guides, PDF plan and Field Guide dialogs
   pdf/         PDF plan and Field Guide (rendered in the browser; the guide in a Web Worker)
 public/data/   zone polygons (GeoJSON) for the map
+public/        icons, web app manifest and og-image.png (the picture shown when the site is shared)
 ```
 
 ## Run it locally
@@ -52,7 +55,7 @@ bunx wrangler login   # opens a browser to sign in to your Cloudflare account
 bun run deploy        # builds, then uploads dist/ (settings in wrangler.jsonc)
 ```
 
-Wrangler prints the site address (`https://tehama-grow.<your-subdomain>.workers.dev`). To use your own domain, add it under **Workers & Pages → tehama-grow → Settings → Domains & Routes** in the Cloudflare dashboard.
+The live site at [tehamagrow.com](https://tehamagrow.com) runs exactly this way. Wrangler prints the site address (`https://tehama-grow.<your-subdomain>.workers.dev`). To use your own domain, add it under **Workers & Pages → tehama-grow → Settings → Domains & Routes** in the Cloudflare dashboard.
 
 **Option B: automatic deploys from GitHub**
 
